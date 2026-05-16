@@ -143,7 +143,7 @@ body{font-family:"Segoe UI","Microsoft YaHei","Meiryo",sans-serif;font-size:14px
 var specs=[], nextId=1, activePreview=0, zoomLevel=1, STROKE=1.5;
 
 function emptyProd(){return{id:Date.now()+Math.random(),img:'',name:'',cyNo:'',barcode:'',color:'',qty:''}}
-function emptySpec(){return{id:nextId++,name:'规格 '+(specs.length+1),len:'450',wid:'350',hei:'300',brand:'3COINS',tot:'',contNo:'CY-',fragile:false,fragImg:'',fold:false,prods:[emptyProd()]}}
+function emptySpec(){return{id:nextId++,name:'规格 '+(specs.length+1),len:'450',wid:'350',hei:'300',brand:'',tot:'',contNo:'CY-',fragile:false,fragImg:'',fold:false,prods:[emptyProd()]}}
 
 function addSpec(){specs.push(emptySpec());activePreview=specs.length-1;renderAll()}
 function removeSpec(i){if(specs.length<=1){toast('至少一个');return}if(!confirm('删除【'+specs[i].name+'】？'))return;specs.splice(i,1);if(activePreview>=specs.length)activePreview=specs.length-1;renderAll()}
@@ -188,7 +188,7 @@ function spCard(s,i){
   +'<div class="form-group"><label>箱长(mm)</label><input value="'+s.len+'" oninput="onDim(this,'+i+',\'len\')" placeholder="450"></div>'
   +'<div class="form-group"><label>箱宽(mm)</label><input value="'+s.wid+'" oninput="onDim(this,'+i+',\'wid\')" placeholder="350"></div>'
   +'<div class="form-group"><label>箱高(mm)</label><input value="'+s.hei+'" oninput="onDim(this,'+i+',\'hei\')" placeholder="300"></div>'
-  +'<div class="form-group"><label>品牌</label><input value="'+esc(s.brand)+'" onchange="setField('+i+',\'brand\',this.value)" placeholder="3COINS"></div>'
+  +'<div class="form-group"><label>品牌</label><input value="'+esc(s.brand)+'" onchange="setField('+i+',\'brand\',this.value)" placeholder="品牌名"></div>'
   +'<div class="form-group"><label>CY-NO.</label><input value="'+esc(s.contNo)+'" onchange="setField('+i+',\'contNo\',this.value)" placeholder="CY-5938"></div>'
   +'<div class="form-group"><label>总箱数</label><input type="number" value="'+s.tot+'" oninput="onDim(this,'+i+',\'tot\')" placeholder="680"></div>'
   +'<div class="form-group">'
